@@ -33,6 +33,13 @@
 
 [Gates determined based on constitution file]
 
+For Phase III AI Chatbot Integration:
+- Verify MCP server architecture implementation
+- Confirm natural language processing capabilities
+- Ensure chatbot respects authentication boundaries
+- Validate deterministic execution patterns
+- Confirm explainable response mechanisms
+
 ## Project Structure
 
 ### Documentation (this feature)

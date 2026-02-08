@@ -85,7 +85,7 @@
 ### Functional Requirements
 
 - **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]  
+- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]
 - **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
 - **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
 - **FR-005**: System MUST [behavior, e.g., "log all security events"]
@@ -94,6 +94,13 @@
 
 - **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
 - **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+
+For Phase III AI Chatbot Integration:
+- **FR-008**: Chatbot MUST interpret natural language input for todo management
+- **FR-009**: Chatbot MUST perform CRUD operations via existing authenticated APIs
+- **FR-010**: Chatbot MUST respond with clear, human-readable confirmations
+- **FR-011**: Chatbot MUST respect user authentication and data isolation
+- **FR-012**: System MUST implement MCP server architecture for chatbot logic
 
 ### Key Entities *(include if feature involves data)*
 

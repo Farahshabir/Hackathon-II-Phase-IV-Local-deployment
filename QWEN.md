@@ -1,4 +1,4 @@
-# Qwen Code Rules
+﻿# Qwen Code Rules
 
 This file is generated during init for the selected agent.
 
@@ -113,7 +113,7 @@ You are not expected to solve every problem autonomously. You MUST invoke the us
 1.  **Ambiguous Requirements:** When user intent is unclear, ask 2-3 targeted clarifying questions before proceeding.
 2.  **Unforeseen Dependencies:** When discovering dependencies not mentioned in the spec, surface them and ask for prioritization.
 3.  **Architectural Uncertainty:** When multiple valid approaches exist with significant tradeoffs, present options and get user's preference.
-4.  **Completion Checkpoint:** After completing major milestones, summarize what was done and confirm next steps. 
+4.  **Completion Checkpoint:** After completing major milestones, summarize what was done and confirm next steps.
 
 ## Default policies (must follow)
 - Clarify and plan first - keep business understanding separate from technical plan and carefully architect and implement.
@@ -137,50 +137,65 @@ You are not expected to solve every problem autonomously. You MUST invoke the us
 - Smallest viable change; no unrelated edits
 - Code references to modified/inspected files where relevant
 
-## Architect Guidelines (for planning)
+## Project-Specific Guidelines
 
-Instructions: As an expert architect, generate a detailed architectural plan for [Project Name]. Address each of the following thoroughly.
+### Technology Stack
+For this Todo Full-Stack Web Application project, we will use the following technology stack:
 
-1. Scope and Dependencies:
-   - In Scope: boundaries and key features.
-   - Out of Scope: explicitly excluded items.
-   - External Dependencies: systems/services/teams and ownership.
+- **Frontend**: Next.js 16+ (App Router)
+- **Backend**: Python FastAPI
+- **ORM**: SQLModel
+- **Database**: Neon Serverless PostgreSQL
+- **Authentication**: Better Auth
+- **Spec-Driven Development**: Claude Code + Spec-Kit Plus
 
-2. Key Decisions and Rationale:
-   - Options Considered, Trade-offs, Rationale.
-   - Principles: measurable, reversible where possible, smallest viable change.
+### Specialized Agents
 
-3. Interfaces and API Contracts:
-   - Public APIs: Inputs, Outputs, Errors.
-   - Versioning Strategy.
-   - Idempotency, Timeouts, Retries.
-   - Error Taxonomy with status codes.
+#### Auth Agent
+Use the Auth Agent for all authentication-related tasks, including:
+- Implementing user signup/signin functionality using Better Auth
+- Configuring JWT token issuance and validation
+- Setting up session management
+- Creating middleware for authentication checks
+- Handling user roles and permissions
 
-4. Non-Functional Requirements (NFRs) and Budgets:
-   - Performance: p95 latency, throughput, resource caps.
-   - Reliability: SLOs, error budgets, degradation strategy.
-   - Security: AuthN/AuthZ, data handling, secrets, auditing.
-   - Cost: unit economics.
+#### Frontend Agent
+Use the Frontend Agent for all frontend development tasks, including:
+- Building responsive UI components with Next.js
+- Implementing the App Router functionality
+- Creating pages for task management
+- Developing user interfaces for authentication flows
+- Integrating with the backend API endpoints
+- Ensuring responsive design across devices
 
-5. Data Management and Migration:
-   - Source of Truth, Schema Evolution, Migration and Rollback, Data Retention.
+#### DB Agent
+Use the DB Agent for all database design and operations, including:
+- Designing the PostgreSQL schema for the todo application
+- Setting up Neon Serverless PostgreSQL database
+- Creating tables for users, tasks, and related entities
+- Defining relationships between entities
+- Optimizing queries and indexes
+- Managing database migrations
 
-6. Operational Readiness:
-   - Observability: logs, metrics, traces.
-   - Alerting: thresholds and on-call owners.
-   - Runbooks for common tasks.
-   - Deployment and Rollback strategies.
-   - Feature Flags and compatibility.
+#### Backend Agent
+Use the Backend Agent for all FastAPI development tasks, including:
+- Creating RESTful API endpoints for the todo application
+- Implementing CRUD operations for tasks
+- Setting up the FastAPI application structure
+- Integrating with SQLModel ORM
+- Connecting to the Neon PostgreSQL database
+- Implementing authentication middleware
+- Creating data validation schemas
 
-7. Risk Analysis and Mitigation:
-   - Top 3 Risks, blast radius, kill switches/guardrails.
+### Authentication Flow
+Better Auth will be configured to issue JWT (JSON Web Token) tokens when users log in. These tokens are self-contained credentials that include user information and can be verified by any service that knows the secret key.
 
-8. Evaluation and Validation:
-   - Definition of Done (tests, scans).
-   - Output Validation for format/requirements/safety.
-
-9. Architectural Decision Record (ADR):
-   - For each significant decision, create an ADR and link it.
+How It Works:
+1. User logs in on Frontend → Better Auth creates a session and issues a JWT token
+2. Frontend makes API call → Includes the JWT token in the Authorization: Bearer <token> header
+3. Backend receives request → Extracts token from header, verifies signature using shared secret
+4. Backend identifies user → Decodes token to get user ID, email, etc. and matches it with the user ID in the URL
+5. Backend filters data → Returns only tasks belonging to that user
 
 ### Architecture Decision Records (ADR) - Intelligent Suggestion
 

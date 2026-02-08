@@ -69,6 +69,11 @@ Examples of foundational tasks (adjust based on your project):
 - [ ] T008 Configure error handling and logging infrastructure
 - [ ] T009 Setup environment configuration management
 
+**For Phase III AI Chatbot Integration:**
+- [ ] T010 [P] Setup MCP server architecture for chatbot logic
+- [ ] T011 [P] Implement natural language processing components
+- [ ] T012 Configure chatbot authentication and authorization checks
+
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
 ---
